@@ -1,0 +1,12 @@
+{
+ "titolo": "Il chai",
+ "y_sottotitoli": 1700,
+ "scene": [
+  {
+   "testo": "Il bollitore arriva e si inclina piano. Il chai caldo riempie la tazza di terracotta, poi resta solo il vapore che sale.",
+   "motore": "stili",
+   "stile": "33-ukiyo-e",
+   "spec": {}
+  }
+ ]
+}

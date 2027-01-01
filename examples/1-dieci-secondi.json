@@ -1,0 +1,28 @@
+{
+ "titolo": "Un passo alla volta",
+ "durata": 10,
+ "y_sottotitoli": 1600,
+ "scene": [
+  {
+   "testo": "Ogni grande progetto comincia con un piccolo passo, spesso quasi invisibile.",
+   "motore": "cas",
+   "stile": "minimalistic-graphics",
+   "spec": {
+    "lines": [
+     " "
+    ],
+    "steps": 6
+   }
+  },
+  {
+   "testo": "Poi arriva il secondo, il terzo, e un giorno ti accorgi di quanta strada hai fatto.",
+   "motore": "cas",
+   "stile": "dan-koe",
+   "spec": {
+    "lines": [
+     " "
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.allvideo/
+prove/
+*.mp4
+*.wav
+*.onnx
+*.tar.bz2
+*.part
+.DS_Store
+.env
+node_modules/
+tests/risultati.json

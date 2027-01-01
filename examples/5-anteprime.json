@@ -1,0 +1,51 @@
+{
+ "anteprime": [
+  {
+   "motore": "cas",
+   "stile": "kurzgesagt",
+   "spec": {
+    "lines": [
+     "Pianeti in fila"
+    ],
+    "tag": "Anteprima"
+   },
+   "tempo": "circa 1 min per scena",
+   "traduzioni": [
+    [
+     ">Earth<",
+     ">Terra<"
+    ],
+    [
+     "Moon, 406,700 km away",
+     "Luna, a 406.700 km"
+    ],
+    [
+     "km spare",
+     "km liberi"
+    ],
+    [
+     "Mercury, Venus, Mars",
+     "Mercurio, Venere, Marte"
+    ],
+    [
+     "tg.textContent = name;",
+     "tg.textContent = {Jupiter:'Giove',Saturn:'Saturno',Uranus:'Urano',Neptune:'Nettuno'}[name];"
+    ],
+    [
+     ">18,600 ",
+     ">18.600 "
+    ]
+   ]
+  },
+  {
+   "motore": "stili",
+   "stile": "33-ukiyo-e",
+   "tempo": "circa 1-2 min per scena"
+  },
+  {
+   "motore": "pixel",
+   "stile": "fire/torch",
+   "tempo": "circa 30 s per scena"
+  }
+ ]
+}

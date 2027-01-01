@@ -1,0 +1,60 @@
+{
+ "titolo": "Perché il cielo è blu",
+ "gancio": "Il cielo non è blu per caso",
+ "scene": [
+  {
+   "testo": "Ti sei mai chiesto perché, in una giornata serena, il cielo sopra di noi appare proprio blu?",
+   "motore": "manim",
+   "stile": "scena-personalizzata",
+   "spec": {
+    "file": "scene_cielo.py",
+    "scena": "Domanda"
+   }
+  },
+  {
+   "testo": "La luce del Sole sembra bianca, ma in realtà contiene tutti i colori dell'arcobaleno.",
+   "motore": "manim",
+   "stile": "scena-personalizzata",
+   "spec": {
+    "file": "scene_cielo.py",
+    "scena": "Luce"
+   }
+  },
+  {
+   "testo": "Attraversando l'atmosfera, questa luce incontra un numero enorme di piccolissime molecole di aria.",
+   "motore": "manim",
+   "stile": "scena-personalizzata",
+   "spec": {
+    "file": "scene_cielo.py",
+    "scena": "Molecole"
+   }
+  },
+  {
+   "testo": "Le onde corte, come il blu, vengono deviate in tutte le direzioni molto più delle altre.",
+   "motore": "manim",
+   "stile": "scena-personalizzata",
+   "spec": {
+    "file": "scene_cielo.py",
+    "scena": "Diffusione"
+   }
+  },
+  {
+   "testo": "Il rosso, che ha onde più lunghe, tende invece a proseguire quasi dritto per la sua strada.",
+   "motore": "manim",
+   "stile": "scena-personalizzata",
+   "spec": {
+    "file": "scene_cielo.py",
+    "scena": "Rosso"
+   }
+  },
+  {
+   "testo": "Così ai nostri occhi arriva luce blu da ogni parte del cielo. Si chiama diffusione di Rayleigh.",
+   "motore": "manim",
+   "stile": "scena-personalizzata",
+   "spec": {
+    "file": "scene_cielo.py",
+    "scena": "Occhi"
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "titolo": "Lancio di Allvideo",
+ "y_sottotitoli": 1600,
+ "scene": [
+  {
+   "testo": "Ti presento Allvideo: scrivi un'idea e ricevi un video con voce e sottotitoli.",
+   "motore": "cas",
+   "stile": "minimalistic-graphics",
+   "spec": {
+    "lines": [
+     "Allvideo"
+    ],
+    "steps": 5
+   }
+  },
+  {
+   "testo": "I primi due motori offrono cinquantadue stili disegnati interamente con il codice.",
+   "motore": "cas",
+   "stile": "graph",
+   "spec": {
+    "label": "stili",
+    "values": [
+     13,
+     52
+    ]
+   }
+  },
+  {
+   "testo": "Scegli lo stile, controlla l'anteprima e crea.",
+   "motore": "pixel",
+   "stile": "fire/torch",
+   "spec": {}
+  }
+ ]
+}

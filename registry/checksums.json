@@ -1,0 +1,9 @@
+{
+ "kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+ "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+ "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/encoder.int8.onnx": "d3b34b1c10a55f1346d8d7d9ab20e162ecda65dc128c3eb46cc80580d5e126ec",
+ "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/decoder.int8.onnx": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+ "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/joiner.int8.onnx": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98",
+ "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+ "gsap.min.js": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087"
+}

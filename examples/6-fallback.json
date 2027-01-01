@@ -1,0 +1,20 @@
+{
+ "titolo": "Prova del fallback",
+ "scene": [
+  {
+   "testo": "Se lo stile principale fallisce, Allvideo passa alla scelta di riserva.",
+   "motore": "cas",
+   "stile": "minimalistic-graphics",
+   "spec": {
+    "steps": 99
+   },
+   "fallback": [
+    {
+     "motore": "pixel",
+     "stile": "fire/torch",
+     "spec": {}
+    }
+   ]
+  }
+ ]
+}

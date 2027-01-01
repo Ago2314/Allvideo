@@ -1,0 +1,22 @@
+{
+ "titolo": "Motori su misura",
+ "scene": [
+  {
+   "testo": "Questo quadrato diventa un cerchio con Manim.",
+   "motore": "manim",
+   "stile": "scena-personalizzata",
+   "spec": {
+    "file": "templates/scena_manim.py",
+    "scena": "Scena"
+   }
+  },
+  {
+   "testo": "E questo punto si muove grazie a HyperFrames.",
+   "motore": "hyperframes",
+   "stile": "scena-personalizzata",
+   "spec": {
+    "cartella": "templates/scena_html"
+   }
+  }
+ ]
+}

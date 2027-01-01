@@ -1,0 +1,20 @@
+{
+ "titolo": "",
+ "durata": null,
+ "voce": "im_nicola",
+ "musica": true,
+ "y_sottotitoli": 1600,
+ "scene": [
+  {
+   "testo": "Frase della scena.",
+   "motore": "cas",
+   "stile": "minimalistic-graphics",
+   "spec": {
+    "lines": [
+     " "
+    ]
+   },
+   "fallback": []
+  }
+ ]
+}
