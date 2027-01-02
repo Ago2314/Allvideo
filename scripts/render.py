@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageColor
 
 W, H, FPS = 1080, 1920, 30
 FONTS = ["/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+         "C:/Windows/Fonts/arialbd.ttf",
          "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 
 def font(size):

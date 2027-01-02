@@ -6,7 +6,7 @@ LOG="$HOME/Desktop/allvideo-test-mac.log"
 {
   sw_vers; python3 --version; node --version; ffmpeg -version | head -1
   python3 scripts/allvideo.py doctor
-  python3 scripts/allvideo.py prepara voce cas stili pixel manim cinema onetake
+  python3 scripts/allvideo.py prepara voce cas pixel manim cinema hyperframes
   ALLVIDEO_PROVE="$HOME/allvideo-prove" python3 scripts/allvideo.py test
   command -v claude && claude --version
 } 2>&1 | tee "$LOG"

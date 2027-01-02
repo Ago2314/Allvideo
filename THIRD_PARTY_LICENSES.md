@@ -6,7 +6,6 @@ Nessun codice delle skill del catalogo è incluso nel pacchetto: viene scaricato
 
 | Componente | Licenza |
 |---|---|
-| Remotion (usato da animation-styles) | Remotion License: a pagamento per alcune aziende |
 | HyperFrames 0.8.34 | Apache-2.0 |
 | Manim Community 0.22.1 | MIT |
 | Kokoro (modello) / kokoro-onnx | Apache-2.0 / MIT |
@@ -22,7 +21,6 @@ Nessun codice delle skill del catalogo è incluso nel pacchetto: viene scaricato
 
 | Voce | Autore | Licenza | Repository | Commit |
 |---|---|---|---|---|
-| onetake | feitangyuan | gratuito solo per uso non commerciale (file LICENSE) | https://github.com/feitangyuan/onetake | 10ca725efa |
 | cinematic-skill | Moh4696 | MIT | https://github.com/Moh4696/cinematic-skill | bf435561c6 |
 | lemo-opuscar | lemomo-ai | mista: codice MIT, documenti CC BY-NC 4.0, demo CC BY 4.0 | https://github.com/lemomo-ai/lemo-opuscar | 439b98af08 |
 | pixelfx | patch-gg | MIT | https://github.com/patch-gg/pixelfx | 5294518ce7 |
@@ -40,7 +38,6 @@ Nessun codice delle skill del catalogo è incluso nel pacchetto: viene scaricato
 | iart-ai motion-skills | iart-ai | MIT | https://github.com/iart-ai/motion-skills | eaa73411fc |
 | motionmaxxing | Tejashmakwana | Apache-2.0 | https://github.com/Tejashmakwana/motionmaxxing | 8c8ec0f2a6 |
 | code-video-showcase | Moessif | MIT | https://github.com/Moessif/code-video-showcase | decd75d0aa |
-| remotion-skills | remotion-dev | Remotion License (vedi LICENSE.md) | https://github.com/remotion-dev/skills | 82b4a2d87e |
 | pixel2motion | nolangz | MIT | https://github.com/nolangz/pixel2motion | ac0077c429 |
 | text-to-lottie | diffusionstudio | MIT | https://github.com/diffusionstudio/lottie | 3c72912fad |
 | openmotion | nexu-io | Apache-2.0 | https://github.com/nexu-io/openmotion | 7390abc923 |

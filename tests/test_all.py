@@ -72,19 +72,12 @@ def tre_d():
 def su_misura():
     return esempio("8-manim-hyperframes")()
 
-def onetake():
-    d = OUT / "15-onetake"; (d / "comp").mkdir(parents=True, exist_ok=True)
-    shutil.copy(MOTORI / "onetake" / "templates" / "comp.html", d / "comp")
-    sb = scrivi("15-onetake", [dict(testo="Una sola ripresa continua, senza nessun taglio.", motore="onetake", stile="piano-sequenza", spec={"cartella": "comp"})])
-    ok, m = produci(sb, "15-onetake")
-    return ok and not m.get("fallback"), m
-
 def cinema():
     d = OUT / "16-cinema"; p = d / "progetto"
     shutil.rmtree(p, ignore_errors=True)
     s = MOTORI / "cinema" / "skills" / "cinematic-film"
     shutil.copytree(s / "assets" / "template", p)
-    py = HOME / "venv" / "bin" / "python"
+    py = HOME / "venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     for script in ("tts_say.py", "split_takes.py", "build_narration.py", "prep_assets.py"):
         r = subprocess.run([py, s / "scripts" / script, "--project", p], capture_output=True, text=True)
         if r.returncode:
@@ -146,8 +139,8 @@ def doctor():
     return r.returncode == 0, {}
 
 TESTS = {"3-doctor": doctor, "4-dieci-secondi": dieci, "5-explainer": explainer, "6-lancio": esempio("3-lancio"),
-         "7-stile-ukiyoe": esempio("4-stile-ukiyoe"), "8-anteprime": anteprime, "9-fallback": fallback, "10-riferimento": riferimento,
-         "11-3d": tre_d, "12-reinstalla": reinstalla, "13-sicurezza": sicurezza_licenze, "15-onetake": onetake, "16-cinema": cinema,
+         "8-anteprime": anteprime, "9-fallback": fallback, "10-riferimento": riferimento,
+         "11-3d": tre_d, "12-reinstalla": reinstalla, "13-sicurezza": sicurezza_licenze, "16-cinema": cinema,
          "17-filmato": filmato, "18-manim-hyperframes": su_misura}
 
 def main():

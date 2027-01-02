@@ -1,4 +1,4 @@
-"""264 effetti pixel-art di pixelfx."""
+"""244 effetti pixel-art di pixelfx."""
 import shutil
 from comune import *
 
@@ -17,7 +17,7 @@ def setup():
     clona("pixel", META["repository"], META["versione"])
 
 def stili():
-    return sorted(str(p.relative_to(dir_() / "src" / "fx"))[:-3] for p in (dir_() / "src" / "fx").glob("*/*.js"))
+    return sorted(str(p.relative_to(dir_() / "src" / "fx"))[:-3] for p in (dir_() / "src" / "fx").glob("*/*.js") if not p.name.startswith("_"))
 
 def render(scena, out, secondi, lavoro):
     if scena["stile"] not in stili():

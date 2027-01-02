@@ -18,7 +18,6 @@ get diffusionstudio/lottie 3c72912fad543897f90045ed4d355813837927fc
 get digitalsamba/agent-video-toolkit 46db6532d16c587ac46ebb771b7c3734d664e012
 get echris6/motion-video-kit e4b1c0004080fe6a0deb883631bad5eba1e5f339
 get edenfunf/reelmimic 12ad8dc522756adcb2a5102f368cda27c0aac0f8
-get feitangyuan/onetake 10ca725efa17697e31fd48394df0921b18509d97
 get heygen-com/hyperframes b091a57706427a78f4cd726f586db7e374536c82
 get hypit-ai/hypit 11ddf34c5a5f20cc17e82e9277fc879d2c371fd3
 get iart-ai/motion-skills eaa73411fc299ef205c89ada88f0d74f018378d1
@@ -27,7 +26,6 @@ get nexu-io/openmotion 7390abc9237e80bf1846d5975f00a532c5c5466c
 get nolangz/pixel2motion ac0077c429d44b415ad16fe8ab463f892d00d413
 get patch-gg/pixelfx 5294518ce7c72e48b6100a744596e0acf57f2826
 get pireel/pireel f5a06e00da77573c52b324864a3742f5ca706aa5
-get remotion-dev/skills 82b4a2d87e24bab5384976b91a8aa2ed3da4162a
 get vibe-motion/skills f558ec411484b7b20893dff0a1d4408dd386044c
 get vincentsch/explainroo 5dbd3af80c278d3646afd0da0a4e524032cf52d8
 exit $ko

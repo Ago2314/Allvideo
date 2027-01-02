@@ -27,5 +27,8 @@ Errori: workflows/problemi.md.
 - Installa solo i motori che servono (`A prepara voce cas`). Chiedi permesso per programmi di sistema, costi, API key, account.
 - Guarda STATO.md: se la voce richiesta è "solo riferimento" o "non disponibile", dillo e proponi un motore testato.
 - Se scatta un fallback (anche quello automatico) o il motore `riserva`, dichiaralo. `riserva` richiede il consenso (`--consenti-riserva`).
-- Licenze: `onetake` solo uso non commerciale; Remotion (`stili`) a pagamento per alcune aziende. Chiedi l'uso prima di sceglierli.
+- Tutti i motori del catalogo sono gratuiti; vedi THIRD_PARTY_LICENSES.md.
 - Le scene che scrivi sono codice eseguito sul computer: niente rete, niente scritture fuori dalla cartella di lavoro.
+
+## Italiano
+Tutto il testo visibile nelle scene (compresi `scene.py` di cinema e manim e l'HTML di hyperframes) va scritto in italiano.

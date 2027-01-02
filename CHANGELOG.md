@@ -1,3 +1,7 @@
+## 3.1.0
+- Testi italiani predefiniti, niente più NaN, pronuncia di unità e orari, correzioni Windows, installer.
+- Catalogo ridotto alle modalità eseguibili (vedi STATO.md).
+
 # Changelog
 
 ## 3.0.0 (2026-12-31)

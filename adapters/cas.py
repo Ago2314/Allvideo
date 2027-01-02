@@ -2,6 +2,7 @@
 import json, shutil, sys
 from comune import *
 import sicurezza
+import cas_it
 
 META = dict(nome="cas", repository="artemnovitckii/claude-animation-skills", versione="e225238a715e5533c0c8f1579eb159a2b849760a",
     licenza="MIT (HyperFrames: Apache-2.0)", funzione="clip 9:16 da modelli parametrici",
@@ -27,8 +28,11 @@ def setup():
     shutil.copy(kit / "package" / "dist" / "gsap.min.js", kit / "vendor")
     run(["npx", "--yes", "hyperframes@0.8.34", "--version"], env=browser_env())
 
+# storia fissa (kurzgesagt, vox) o prova video non completata (anthropic): fuori dal catalogo
+ESCLUSI = {"kurzgesagt", "vox", "anthropic"}
+
 def stili():
-    return sorted(p.parent.name for p in (dir_() / "skills").glob("*/build.py"))
+    return sorted(p.parent.name for p in (dir_() / "skills").glob("*/build.py") if p.parent.name not in ESCLUSI)
 
 def _spec(scena, spec, **extra):
     if sicurezza.nome(scena["stile"]) not in stili():
@@ -36,16 +40,17 @@ def _spec(scena, spec, **extra):
     if {"template", "out"} & set(scena.get("spec", {})):
         raise RuntimeError("le chiavi template e out non sono ammesse nella spec")
     script = dir_() / "skills" / scena["stile"] / "build.py"
-    dati = {**scena.get("spec", {}), **extra}
-    if scena.get("traduzioni"):          # copia del modello con le etichette tradotte
-        t = (script.parent / "template.html").read_text()
-        for vecchio, nuovo in scena["traduzioni"]:
-            if vecchio not in t:
+    dati = {**cas_it.spec(scena["stile"], scena.get("spec", {}), scena.get("testo", "")), **extra}
+    coppie = cas_it.TRADUZIONI.get(scena["stile"], []) + list(scena.get("traduzioni") or [])
+    if coppie:          # copia del modello con le etichette tradotte
+        t = (script.parent / "template.html").read_text(encoding="utf-8")
+        for vecchio, nuovo in coppie:
+            if vecchio not in t and [vecchio, nuovo] in (scena.get("traduzioni") or []):
                 raise RuntimeError(f"testo da tradurre non trovato: {vecchio}")
             t = t.replace(vecchio, nuovo)
-        spec.with_suffix(".html").write_text(t)
+        spec.with_suffix(".html").write_text(t, encoding="utf-8")
         dati["template"] = spec.with_suffix(".html").name
-    spec.write_text(json.dumps(dati, ensure_ascii=False))
+    spec.write_text(json.dumps(dati, ensure_ascii=False), encoding="utf-8")
     return spec
 
 def render(scena, out, secondi, lavoro):

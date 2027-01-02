@@ -8,12 +8,17 @@ from comune import *
 import sicurezza
 
 py = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-if py.exists() and Path(sys.prefix).resolve() != VENV.resolve():
-    os.execv(str(py), [str(py), *sys.argv])
+def riparti(exe):
+    if os.name == "nt":          # execv su Windows spezza i percorsi con spazi
+        sys.exit(subprocess.run([str(exe), "-X", "utf8", *sys.argv]).returncode)
+    os.execv(str(exe), [str(exe), *sys.argv])
 
-MOTORI_NOMI = ["cas", "stili", "pixel", "manim", "hyperframes", "cinema", "onetake", "filmato", "riserva"]
+if py.exists() and Path(sys.prefix).resolve() != VENV.resolve():
+    riparti(py)
+
+MOTORI_NOMI = ["cas", "pixel", "manim", "hyperframes", "cinema", "filmato", "riserva"]
 # chiavi della spec che indicano file o codice: devono stare nella cartella dello storyboard o nella skill
-PERCORSI = {"manim": "file", "hyperframes": "cartella", "cinema": "progetto", "onetake": "cartella", "filmato": "file"}
+PERCORSI = {"manim": "file", "hyperframes": "cartella", "cinema": "progetto", "filmato": "file"}
 
 def assicura_venv():
     """Crea un ambiente Python privato (serve anche con il Python di Homebrew) e riparte al suo interno."""
@@ -21,7 +26,7 @@ def assicura_venv():
         HOME.mkdir(parents=True, exist_ok=True)
         run([sys.executable, "-m", "venv", VENV])
         run([py, "-m", "pip", "install", "-q", "numpy", "pillow", "soundfile"])
-        os.execv(str(py), [str(py), *sys.argv])
+        riparti(py)
 
 def motore(n):
     if n not in MOTORI_NOMI:
@@ -92,7 +97,7 @@ AUTOMATICO = dict(motore="cas", stile="minimalistic-graphics", spec={"lines": ["
 
 def _tenta(scena, lavoro, nome, consenti, registro_errori, secondi, base):
     """Prova la scelta principale, i fallback indicati, poi quello automatico."""
-    catena = [scena, *scena.get("fallback", []), AUTOMATICO]
+    catena = [scena, *scena.get("fallback", []), dict(AUTOMATICO, testo=scena.get("testo", ""))]
     if consenti:
         catena.append(dict(motore="riserva", stile="semplice", spec={"title": scena.get("titolo", "")}))
     for i, c in enumerate(catena):
@@ -100,7 +105,7 @@ def _tenta(scena, lavoro, nome, consenti, registro_errori, secondi, base):
         try:
             m = motore(c["motore"])
             c = _percorsi(c, base)
-            h = hashlib.sha1(json.dumps({k: c.get(k) for k in ("motore", "stile", "spec", "traduzioni")}, sort_keys=True).encode())
+            h = hashlib.sha1(json.dumps({k: c.get(k) for k in ("motore", "stile", "spec", "traduzioni", "testo")}, sort_keys=True).encode())
             if c["motore"] in PERCORSI:          # se cambia il file della scena, si rifà il render
                 p = Path(c["spec"][PERCORSI[c["motore"]]])
                 for f in sorted(p.rglob("*") if p.is_dir() else [p]):
@@ -155,7 +160,7 @@ def produci(a):
     confini = [round(t[0] * FPS) for t in tempi] + [totale]
     for n, sc in enumerate(scene):
         frames = confini[n + 1] - confini[n]
-        grezza, scelta = _tenta(sc, lavoro, f"scena{n+1}", a.consenti_riserva, errori, frames / FPS, Path(a.storyboard).resolve().parent)
+        grezza, scelta = _tenta(dict(sc, fallback=[dict(f, testo=sc["testo"]) for f in sc.get("fallback", [])]), lavoro, f"scena{n+1}", a.consenti_riserva, errori, frames / FPS, Path(a.storyboard).resolve().parent)
         usati.append(scelta)
         clip = lavoro / "scenes" / f"scena{n+1}-finale.mp4"
         k = montaggio.adatta(grezza, frames, clip, pixel=scelta["motore"] == "pixel")
@@ -222,7 +227,7 @@ def anteprime(a):
         pngs.append(png)
         righe += [f"## {i}. {s['motore']} / {s['stile']}", f"- skill principale: {m.META['repository']}",
                   "- supporto: Kokoro, Parakeet v3, FFmpeg", f"- tempo stimato: {s.get('tempo', 'non misurato')}",
-                  "- costo: 0 (strumenti gratuiti; per Remotion vedi licenza)", f"- limiti: {m.META['limiti']}", ""]
+                  "- costo: 0 (strumenti gratuiti)", f"- limiti: {m.META['limiti']}", ""]
     run(["ffmpeg", "-v", "error", "-y", *[x for p in pngs for x in ("-i", p)], "-filter_complex", "vstack=3", "-frames:v", "1", out / "anteprime.png"])
     (out / "scelte.json").write_text(json.dumps(scelte, ensure_ascii=False))
     (out / "anteprime.md").write_text("\n".join(righe))
@@ -271,7 +276,7 @@ def riferimento(a):
 
 def aggiorna(a):
     """Segnala versioni nuove. Non installa codice non controllato; la skill stessa non ha un canale di aggiornamento."""
-    for n in ("cas", "stili", "pixel", "cinema", "onetake"):
+    for n in ("cas", "pixel", "cinema"):
         m = motore(n)
         try:
             ultimo = run(["git", "ls-remote", f"https://github.com/{m.META['repository']}", "HEAD"], timeout=30).split()[0]

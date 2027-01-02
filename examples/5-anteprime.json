@@ -2,45 +2,25 @@
  "anteprime": [
   {
    "motore": "cas",
-   "stile": "kurzgesagt",
+   "stile": "graph",
    "spec": {
-    "lines": [
-     "Pianeti in fila"
+    "values": [
+     13,
+     52
     ],
-    "tag": "Anteprima"
+    "label": "Crescita"
    },
-   "tempo": "circa 1 min per scena",
-   "traduzioni": [
-    [
-     ">Earth<",
-     ">Terra<"
-    ],
-    [
-     "Moon, 406,700 km away",
-     "Luna, a 406.700 km"
-    ],
-    [
-     "km spare",
-     "km liberi"
-    ],
-    [
-     "Mercury, Venus, Mars",
-     "Mercurio, Venere, Marte"
-    ],
-    [
-     "tg.textContent = name;",
-     "tg.textContent = {Jupiter:'Giove',Saturn:'Saturno',Uranus:'Urano',Neptune:'Nettuno'}[name];"
-    ],
-    [
-     ">18,600 ",
-     ">18.600 "
-    ]
-   ]
+   "tempo": "circa 1 min"
   },
   {
-   "motore": "stili",
-   "stile": "33-ukiyo-e",
-   "tempo": "circa 1-2 min per scena"
+   "motore": "cas",
+   "stile": "dan-koe",
+   "spec": {
+    "lines": [
+     "Un passo alla volta"
+    ]
+   },
+   "tempo": "circa 1 min"
   },
   {
    "motore": "pixel",

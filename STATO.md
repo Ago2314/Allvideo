@@ -1,48 +1,17 @@
-# Stato delle 34 voci (provato solo su Linux)
+# Stato 3.1.0 (2 gennaio 2027, provato solo su Linux)
 
-## funzionante e testato (7)
+## Superato
+- Video completi (voce + sottotitoli, 2 fps, una scena) per tutti i 10 modelli cas, controllati a vista.
+- Test: 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 16, 17, 18.
+- Pixel: 244/244 effetti generano un MP4 (prova grezza, non vista, senza voce).
+- Sottotitoli: 100% delle parole agganciate in una prova di 3 frasi.
 
-- onetake
-- cinematic-skill
-- pixelfx
-- claude-animation-skills
-- animation-styles
-- hyperframes
-- manim_skill
+## Non provato / limiti
+- Mac e Windows. Resa finale a 30 fps dei modelli cas (provati a 1–5 fps).
+- Voce: migliorata solo la lettura di unità, sigle e orari; naturalezza non valutata a orecchio.
+- La voce resta Kokoro italiana (im_nicola).
 
-## adattatore non verificato (1)
-
-- low-poly
-
-## solo riferimento (21)
-
-- lemo-opuscar
-- vox-director
-- reelmimic
-- anidoodle
-- Blender MCP
-- video-shotcraft
-- motion-video-kit
-- iart-ai motion-skills
-- motionmaxxing
-- code-video-showcase
-- remotion-skills
-- pixel2motion
-- text-to-lottie
-- openmotion
-- vibe-motion-skills
-- agent-video-toolkit
-- explainroo
-- hypit
-- OpenMontage
-- pireel
-- OpenChatCut
-
-## non disponibile (5)
-
-- stickman
-- animated-story-shorts
-- ink-diorama-shorts
-- science-explainers
-- roblox-story-shorts
-
+## Rimossi
+Stili Remotion (a pagamento per certe aziende), onetake (non commerciale), voci non disponibili,
+librerie interne elencate come effetti, sottostili non selezionabili,
+kurzgesagt e vox (storia fissa), anthropic (prova video non completata).

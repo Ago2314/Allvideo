@@ -43,13 +43,26 @@ def rifila(a, sr, soglia=0.01):
         return a
     return a[max(0, i[0] - int(0.04 * sr)):i[-1] + int(0.12 * sr)]
 
+UNITA = {"km/h": "chilometri orari", "km": "chilometri", "cm": "centimetri", "mm": "millimetri", "kg": "chili",
+         "GB": "giga", "Hz": "hertz", "min": "minuti"}
+SIGLE = {"ecc.": "eccetera", "dott.": "dottor", "prof.": "professor", "sig.": "signor", "n.": "numero", "es.": "esempio"}
+
+def pronuncia(testo):
+    """Solo per la voce (i sottotitoli restano come scritti): unità, sigle e orari letti per esteso."""
+    for u, esteso in UNITA.items():
+        testo = re.sub(rf"(?<=\d)\s?{re.escape(u)}(?![\w/])", " " + esteso, testo)
+    for s, esteso in SIGLE.items():
+        testo = re.sub(rf"(?<!\w){re.escape(s)}", esteso, testo, flags=re.I)
+    testo = re.sub(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", lambda m: m[1] if m[2] == "00" else f"{m[1]} e {int(m[2])}", testo)
+    return re.sub(r"\b1 (chilometri|centimetri|millimetri|chili|minuti)\b", lambda m: "un " + m[1][:-1] + ("o" if m[1] != "chili" else ""), testo)
+
 def sintetizza(testi, voce, velocita=1.05, pausa=0.25):
     """Ritorna (campioni, [(inizio, fine) per scena])."""
     from kokoro_onnx import Kokoro
     k = Kokoro(str(MODELLI / "kokoro-v1.0.onnx"), str(MODELLI / "voices-v1.0.bin"))
     pezzi, tempi, t = [], [], 0.0
     for testo in testi:
-        a, sr = k.create(testo, voice=voce, lang="it", speed=velocita)
+        a, sr = k.create(pronuncia(testo), voice=voce, lang="it", speed=velocita)
         a = rifila(a, sr)
         a = np.concatenate([a, np.zeros(int(pausa * sr), np.float32)])
         pezzi.append(a)
